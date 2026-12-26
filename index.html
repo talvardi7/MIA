@@ -3,11 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Out of the Loop</title>
+  <title>Party Games</title>
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .games-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .game-card {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+      text-decoration: none;
+      color: var(--text);
+      border: 2px solid transparent;
+      transition: border-color 0.15s, background 0.15s;
+      box-shadow: var(--shadow);
+    }
+    .game-card:hover { border-color: var(--primary); background: #1e1c33; }
+    .game-icon {
+      width: 64px; height: 64px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; flex-shrink: 0;
+    }
+    .game-info h3 { font-size: 1.15rem; margin-bottom: 4px; }
+    .game-info p  { font-size: .85rem; color: var(--text-muted); }
+    .arrow { margin-left: auto; font-size: 1.3rem; color: var(--text-muted); }
+  </style>
 </head>
 <body>
-  <div id="app"></div>
-  <script src="game.js"></script>
+<div id="app">
+  <div class="screen">
+    <div class="logo">
+      <div class="logo-icon">🎮</div>
+      <h1>Party Games</h1>
+      <p>Pass-and-play social games</p>
+    </div>
+    <div class="games-grid">
+      <a class="game-card" href="outoftheloop.html">
+        <div class="game-icon" style="background:linear-gradient(135deg,#6c63ff,#ff6b9d)">💭</div>
+        <div class="game-info">
+          <h3>Out of the Loop</h3>
+          <p>One player doesn't know the secret word — can they bluff their way through?</p>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+      <a class="game-card" href="undercover.html">
+        <div class="game-icon" style="background:linear-gradient(135deg,#ff4757,#ffa502)">🕵️</div>
+        <div class="game-info">
+          <h3>Undercover</h3>
+          <p>Civilians, Undercover agents & Mr. White — give hints, vote, and catch the imposters.</p>
+        </div>
+        <span class="arrow">›</span>
+      </a>
+    </div>
+  </div>
+</div>
 </body>
 </html>

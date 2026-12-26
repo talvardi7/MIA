@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undercover</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Undercover-specific overrides ── */
+    .logo-icon.uc { background: linear-gradient(135deg, #ff4757, #ffa502); box-shadow: 0 0 40px rgba(255,71,87,.4); }
+    .logo h1.uc   { background: linear-gradient(135deg,#fff 0%,#ff4757 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+
+    .role-config { display:flex; flex-direction:column; gap:12px; margin-bottom:20px; }
+    .role-row    { display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--surface2); border-radius:var(--radius-sm); padding:12px 16px; }
+    .role-badge  { font-size:.9rem; font-weight:600; }
+    .undercover-badge { color:#ff4757; }
+    .mrwhite-badge    { color:#ffa502; }
+    .stepper     { display:flex; align-items:center; gap:10px; }
+    .stepper span{ font-size:1.1rem; font-weight:700; min-width:20px; text-align:center; }
+
+    .category-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:4px; }
+    .cat-btn {
+      background:var(--surface2); border:2px solid transparent; border-radius:var(--radius-sm);
+      color:var(--text); font-size:.9rem; font-weight:600; padding:14px 10px;
+      cursor:pointer; transition:all .15s; text-align:center;
+    }
+    .cat-btn:hover  { border-color:var(--primary); background:#2a2645; }
+    .cat-btn.active { border-color:var(--primary); background:rgba(108,99,255,.12); }
+
+    .guess-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0; }
+    .guess-option {
+      background:var(--surface2); border:2px solid transparent; border-radius:var(--radius-sm);
+      color:var(--text); font-size:1rem; font-weight:700; padding:18px 10px;
+      cursor:pointer; transition:all .15s; text-align:center;
+    }
+    .guess-option:hover:not(:disabled) { border-color:var(--primary); background:#2a2645; }
+    .guess-option.correct { border-color:var(--success); background:rgba(46,213,115,.12); color:var(--success); }
+    .guess-option.wrong   { border-color:var(--danger);  background:rgba(255,71,87,.12);  color:var(--danger); }
+    .guess-option:disabled{ cursor:not-allowed; }
+
+    .role-pill { font-size:.72rem; font-weight:700; border-radius:99px; padding:3px 10px; }
+    .role-pill.civilian   { background:rgba(46,213,115,.15); color:var(--success); }
+    .role-pill.undercover { background:rgba(255,71,87,.15);  color:var(--danger); }
+    .role-pill.mrwhite    { background:rgba(255,165,2,.15);  color:var(--warning); }
+
+    .info-success { background:rgba(46,213,115,.1); border-color:rgba(46,213,115,.3); color:var(--success); }
+    .info-danger  { background:rgba(255,71,87,.1);  border-color:rgba(255,71,87,.3);  color:var(--danger); }
+    .eliminated-info { background:rgba(255,71,87,.08); border-color:rgba(255,71,87,.25); }
+
+    .out-player { border-color: var(--danger) !important; }
+
+    .back-link { display:inline-flex; align-items:center; gap:6px; color:var(--text-muted); font-size:.85rem; text-decoration:none; margin-bottom:20px; }
+    .back-link:hover { color:var(--text); }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script src="undercover.js"></script>
+</body>
+</html>

@@ -752,3 +752,44 @@ input[type="text"]::placeholder {
   flex-shrink: 0;
   margin-top: 1px;
 }
+
+/* ── Shared additions for Undercover game ── */
+.vote-result-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.vote-result-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface2);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  border: 2px solid transparent;
+}
+
+.vote-bar-wrap {
+  flex: 1;
+  background: var(--bg);
+  border-radius: 99px;
+  height: 6px;
+  overflow: hidden;
+}
+
+.vote-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), #ff6b9d);
+  border-radius: 99px;
+  transition: width 0.8s ease;
+}
+
+.vote-count {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  min-width: 28px;
+  text-align: right;
+}
