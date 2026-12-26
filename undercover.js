@@ -831,30 +831,12 @@ function rEliminate() {
     <h2>Vote Results</h2>
     <div class="vote-result-list">${rows}</div>
     <div class="info-box eliminated-info"><strong>${esc(ep.name)}</strong> is eliminated!</div>
-    <button class="btn btn-primary" id="rev">Reveal ${esc(ep.name)}'s Role</button>
+    <button class="btn btn-primary" id="cont">Continue →</button>
   </div>`);
 
-  q('#rev').onclick=()=>{
-    const roleIcon=ep.role===CIVILIAN?'😇':ep.role===UNDERCOVER?'🕵️':'❓';
-    const roleCls=ep.role===CIVILIAN?'in-loop':'out-loop';
-    const roleTitle=ep.role===CIVILIAN?'Innocent!':ep.role===UNDERCOVER?'Undercover caught!':'Mr. White caught!';
-    const roleLabel=ep.role===CIVILIAN?'a Civilian':ep.role===UNDERCOVER?'Undercover':'Mr. White';
-
-    set(`<div class="card">
-      <div class="result-header">
-        <span class="result-icon">${roleIcon}</span>
-        <div class="result-title ${roleCls}">${roleTitle}</div>
-        <div class="result-subtitle">${esc(ep.name)} was ${roleLabel}.</div>
-      </div>
-      ${isSpecial
-        ? `<div class="info-box"><strong>${esc(ep.name)}</strong>, you get one last chance — can you guess the Civilians' word?</div>
-           <button class="btn btn-primary" id="gg">Try to Guess the Word</button>`
-        : `<div class="word-box"><div class="label">The Civilian word was</div><div class="secret-word">${esc(S.civilianWord)}</div></div>
-           <button class="btn btn-success" id="cont">Continue</button>`}
-    </div>`);
-
-    if(isSpecial){ q('#gg').onclick=()=>go('guess'); }
-    else{ q('#cont').onclick=afterElim; }
+  q('#cont').onclick=()=>{
+    if(isSpecial){ go('guess'); }
+    else{ afterElim(); }
   };
 }
 
@@ -951,10 +933,13 @@ function rGameOver() {
   const rows=sorted.map((p,rank)=>{
     const oi=S.players.indexOf(p);
     const medal=['🏆','🥈','🥉'][rank]||(rank+1+'.');
+    const pill=p.role===CIVILIAN?'civilian':p.role===UNDERCOVER?'undercover':'mrwhite';
+    const pillLabel=p.role===CIVILIAN?'👤':p.role===UNDERCOVER?'🕵️':'❓';
     return `<div class="score-row">
       <span style="font-size:1.1rem">${medal}</span>
       ${mkAv(oi)}
       <span style="flex:1;font-weight:600">${esc(p.name)}</span>
+      <span class="role-pill ${pill}">${pillLabel}</span>
       <span class="score-num">${p.score}</span>
     </div>`;
   }).join('');
