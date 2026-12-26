@@ -968,21 +968,22 @@ function rGameOver() {
     <div class="word-box">
       <div class="label">The Words Were</div>
       <div style="display:flex;justify-content:center;gap:24px;margin-top:8px">
-        <div><div class="label">Civilian</div><div class="secret-word" style="font-size:1.3rem">${esc(S.civilianWord)}</div></div>
+        <div class="secret-word" style="font-size:1.3rem">${esc(S.civilianWord)}</div>
         <div style="color:var(--text-muted);font-size:1.5rem;align-self:center">vs</div>
-        <div><div class="label">Undercover</div><div class="secret-word" style="font-size:1.3rem;background:linear-gradient(135deg,var(--danger),#ff9f43);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">${esc(S.undercoverWord)}</div></div>
+        <div class="secret-word" style="font-size:1.3rem;background:linear-gradient(135deg,var(--danger),#ff9f43);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">${esc(S.undercoverWord)}</div>
       </div>
     </div>
     <div class="section-label" style="margin-top:16px">Scores</div>
     <div class="scoreboard">${rows}</div>
     <div class="btn-group">
-      <button class="btn btn-primary" id="again">Play Again (Same Players)</button>
-      <button class="btn btn-secondary" id="newgame">New Game</button>
+      <button class="btn btn-primary" id="again">▶ Play Again</button>
+      <button class="btn btn-secondary" id="newgame">New Game (Reset All)</button>
     </div>
   </div>`);
 
   q('#again').onclick=()=>{
-    S.players.forEach(p=>{ p.score=0; p.alive=true; });
+    // keep players and cumulative scores
+    S.players.forEach(p=>{ p.alive=true; });
     S._winner=null; S._mvp=null;
     go('category');
   };
