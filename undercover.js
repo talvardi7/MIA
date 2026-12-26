@@ -697,22 +697,17 @@ function rPeek() {
     return;
   }
 
-  let icon,cls,title,body;
+  let body;
   if(p.role===CIVILIAN){
-    icon='👤';cls='in-loop';title='You are a Civilian';
     body=`<p class="role-hint">Your word is:</p><div class="role-word">${esc(S.civilianWord)}</div>`;
   } else if(p.role===UNDERCOVER){
-    icon='🕵️';cls='out-loop';title='You are Undercover!';
-    body=`<p class="role-hint">Your word is:</p><div class="role-word" style="background:linear-gradient(135deg,var(--danger),#ff9f43);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">${esc(S.undercoverWord)}</div><p class="role-hint" style="font-size:.8rem;margin-top:4px">Civilians have a different word!</p>`;
+    body=`<p class="role-hint">Your word is:</p><div class="role-word">${esc(S.undercoverWord)}</div>`;
   } else {
-    icon='❓';cls='out-loop';title='You are Mr. White!';
-    body=`<p class="role-hint">You have <strong>no word</strong>.<br>Listen carefully and bluff!</p>`;
+    body=`<p class="role-hint" style="font-size:1rem">You have <strong>no word</strong>.<br>Listen carefully and bluff!</p>`;
   }
 
   set(`<div class="card peek-card">
     <div class="role-reveal">
-      <span class="role-icon">${icon}</span>
-      <div class="role-title ${cls}">${title}</div>
       ${body}
       <button class="btn btn-primary" style="margin-top:20px" id="gi">Got it — I won't show anyone!</button>
     </div>
