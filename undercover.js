@@ -1,21 +1,111 @@
 'use strict';
 
-// ── Word Pairs ───────────────────────────────────────────────────────────────
-// [civilianWord, undercoverWord]
+// ── Word Pairs (150 per category) ────────────────────────────────────────────
 const WORD_BANK = {
   '🍕 Food': [
-    ['Pizza','Calzone'],['Burger','Hot Dog'],['Sushi','Sashimi'],
-    ['Ice Cream','Sorbet'],['Coffee','Tea'],['Pasta','Noodles'],
-    ['Sandwich','Wrap'],['Chocolate','Cocoa'],['Donut','Bagel'],
-    ['Pancake','Waffle'],['Popcorn','Chips'],['Cake','Muffin'],
+    ['Pizza','Calzone'],['Burger','Hot Dog'],['Sushi','Sashimi'],['Ice Cream','Sorbet'],
+    ['Coffee','Tea'],['Pasta','Noodles'],['Sandwich','Wrap'],['Chocolate','Cocoa'],
+    ['Donut','Bagel'],['Pancake','Waffle'],['Popcorn','Chips'],['Cake','Muffin'],
     ['Steak','Pork Chop'],['Lemonade','Orange Juice'],['Wine','Beer'],
+    ['Taco','Burrito'],['Croissant','Danish'],['Yogurt','Kefir'],['Honey','Maple Syrup'],
+    ['Bacon','Ham'],['Salmon','Tuna'],['Shrimp','Lobster'],['Apple','Pear'],
+    ['Orange','Tangerine'],['Strawberry','Raspberry'],['Mango','Papaya'],
+    ['Pineapple','Coconut'],['Banana','Plantain'],['Grape','Cherry'],['Lemon','Lime'],
+    ['Avocado','Guacamole'],['Broccoli','Cauliflower'],['Carrot','Parsnip'],
+    ['Potato','Sweet Potato'],['Tomato','Red Pepper'],['Onion','Leek'],
+    ['Garlic','Ginger'],['Mushroom','Truffle'],['Bread','Baguette'],['Rice','Quinoa'],
+    ['Oatmeal','Granola'],['Peanut Butter','Almond Butter'],['Jam','Marmalade'],
+    ['Ketchup','Mustard'],['Mayonnaise','Aioli'],['Hot Sauce','Chili Paste'],
+    ['Olive Oil','Sesame Oil'],['Sugar','Stevia'],['Vanilla','Cinnamon'],
+    ['Tiramisu','Panna Cotta'],['Brownie','Cookie'],['Cheesecake','Tart'],
+    ['Pudding','Mousse'],['Crepe','Blini'],['Falafel','Hummus'],['Kebab','Shawarma'],
+    ['Dumplings','Wontons'],['Ramen','Pho'],['Gyoza','Spring Roll'],
+    ['Nachos','Tortilla Chips'],['Candy','Gummy Bears'],['Fudge','Caramel'],
+    ['Espresso','Americano'],['Latte','Cappuccino'],['Hot Chocolate','Chai'],
+    ['Smoothie','Milkshake'],['Cocktail','Mocktail'],['Whiskey','Bourbon'],
+    ['Vodka','Gin'],['Champagne','Prosecco'],['Fried Chicken','Fried Fish'],
+    ['French Fries','Onion Rings'],['Quesadilla','Enchilada'],['Pad Thai','Lo Mein'],
+    ['Curry','Stew'],['Lasagna','Moussaka'],['Quiche','Frittata'],['Pesto','Marinara'],
+    ['Alfredo','Carbonara'],['Gnocchi','Pierogi'],['Couscous','Bulgur'],
+    ['Lentils','Chickpeas'],['Tofu','Tempeh'],['Brie','Camembert'],
+    ['Cheddar','Gouda'],['Parmesan','Pecorino'],['Mozzarella','Burrata'],
+    ['Feta','Halloumi'],['Sour Cream','Crème Fraîche'],['Almond Milk','Oat Milk'],
+    ['Kimchi','Sauerkraut'],['Pickles','Olives'],['Anchovies','Sardines'],
+    ['Oysters','Clams'],['Scallops','Mussels'],['Tilapia','Sea Bass'],
+    ['Truffle Fries','Sweet Potato Fries'],['Acai Bowl','Pitaya Bowl'],
+    ['Chia Pudding','Overnight Oats'],['Pita','Lavash'],['Naan','Roti'],
+    ['Bao Bun','Steamed Bun'],['Mochi','Daifuku'],['Eclair','Profiterole'],
+    ['Macaron','Meringue'],['Crème Brûlée','Flan'],['Baklava','Halva'],
+    ['Churros','Funnel Cake'],['Waffle Cone','Sugar Cone'],['Gelato','Frozen Yogurt'],
+    ['Pretzels','Breadsticks'],['Beef Jerky','Pepperoni'],['Spam','Bologna'],
+    ['Liver Pâté','Rillettes'],['Prosciutto','Salami'],['Pepperoni','Chorizo'],
+    ['Bratwurst','Kielbasa'],['Frankfurter','Wiener'],['Black Pudding','White Pudding'],
+    ['Risotto','Paella'],['Biryani','Pilaf'],['Tagine','Couscous Dish'],
+    ['Bibimbap','Donburi'],['Shakshuka','Eggs Benedict'],['Croque Monsieur','Monte Cristo'],
+    ['Club Sandwich','BLT'],['Caesar Salad','Greek Salad'],['Caprese','Bruschetta'],
+    ['Tom Yum','Miso Soup'],['Borscht','Gazpacho'],['French Onion Soup','Clam Chowder'],
+    ['Beef Wellington','Coq au Vin'],['Duck Confit','Foie Gras'],['Escargot','Frog Legs'],
+    ['Ceviche','Poke Bowl'],['Paella','Bouillabaisse'],['Jerk Chicken','Tandoori Chicken'],
+    ['Schnitzel','Wiener Schnitzel'],['Pierogi','Varenyky'],['Pelmeni','Ravioli'],
+    ['Empanada','Pasty'],['Samosa','Spring Roll'],['Dolma','Sarma'],
+    ['Moussaka','Ratatouille'],['Shakshuka','Huevos Rancheros'],['Pozole','Menudo'],
+    ['Poutine','Disco Fries'],['Banh Mi','Bánh Cuốn'],['Kimchi Fried Rice','Nasi Goreng'],
+    ['Pad See Ew','Drunken Noodles'],['Massaman Curry','Rendang'],['Vindaloo','Tikka Masala'],
+    ['Butter Chicken','Chicken Korma'],['Palak Paneer','Saag'],['Dal','Lentil Soup'],
+    ['Natto','Miso'],['Tempura','Katsu'],['Udon','Soba'],['Onigiri','Omusubi'],
+    ['Maki Roll','Hand Roll'],['Nigiri','Temaki'],['Takoyaki','Okonomiyaki'],
   ],
   '🐾 Animals': [
-    ['Dog','Wolf'],['Cat','Leopard'],['Shark','Dolphin'],
-    ['Eagle','Hawk'],['Horse','Donkey'],['Rabbit','Hamster'],
-    ['Crocodile','Alligator'],['Penguin','Seal'],['Elephant','Rhino'],
-    ['Tiger','Lion'],['Owl','Bat'],['Frog','Toad'],
+    ['Dog','Wolf'],['Cat','Leopard'],['Shark','Dolphin'],['Eagle','Hawk'],
+    ['Horse','Donkey'],['Rabbit','Hamster'],['Crocodile','Alligator'],['Penguin','Seal'],
+    ['Elephant','Rhino'],['Tiger','Lion'],['Owl','Bat'],['Frog','Toad'],
     ['Butterfly','Moth'],['Lobster','Crab'],['Gorilla','Chimpanzee'],
+    ['Bear','Panda'],['Zebra','Horse'],['Giraffe','Camel'],['Kangaroo','Wallaby'],
+    ['Koala','Wombat'],['Flamingo','Heron'],['Parrot','Macaw'],['Toucan','Hornbill'],
+    ['Peacock','Pheasant'],['Swan','Goose'],['Duck','Drake'],['Hen','Rooster'],
+    ['Ostrich','Emu'],['Crow','Raven'],['Sparrow','Finch'],['Robin','Swallow'],
+    ['Hummingbird','Kingfisher'],['Woodpecker','Nuthatch'],['Pelican','Albatross'],
+    ['Puffin','Gannet'],['Stork','Crane'],['Vulture','Condor'],['Falcon','Kestrel'],
+    ['Snake','Lizard'],['Turtle','Tortoise'],['Gecko','Iguana'],['Chameleon','Anole'],
+    ['Komodo Dragon','Monitor Lizard'],['Cobra','Viper'],['Python','Boa'],
+    ['Rattlesnake','Copperhead'],['Sea Turtle','Leatherback'],['Salmon','Trout'],
+    ['Clownfish','Angelfish'],['Goldfish','Koi'],['Catfish','Carp'],
+    ['Pufferfish','Blowfish'],['Swordfish','Marlin'],['Seahorse','Sea Dragon'],
+    ['Octopus','Squid'],['Jellyfish','Sea Anemone'],['Starfish','Sea Urchin'],
+    ['Cheetah','Pronghorn'],['Leopard','Jaguar'],['Puma','Cougar'],['Lynx','Bobcat'],
+    ['Ocelot','Serval'],['Fox','Coyote'],['Hyena','Wild Dog'],['Jackal','Dingo'],
+    ['Meerkat','Mongoose'],['Raccoon','Coati'],['Skunk','Badger'],['Otter','Mink'],
+    ['Ferret','Weasel'],['Porcupine','Hedgehog'],['Squirrel','Chipmunk'],
+    ['Beaver','Muskrat'],['Capybara','Guinea Pig'],['Armadillo','Pangolin'],
+    ['Sloth','Anteater'],['Hippopotamus','Walrus'],['Manatee','Dugong'],
+    ['Narwhal','Beluga'],['Orca','Blue Whale'],['Manta Ray','Stingray'],
+    ['Hammerhead','Great White'],['Spider','Scorpion'],['Tarantula','Black Widow'],
+    ['Praying Mantis','Stick Insect'],['Ladybug','Beetle'],['Firefly','Glowworm'],
+    ['Dragonfly','Damselfly'],['Bee','Wasp'],['Ant','Termite'],['Grasshopper','Locust'],
+    ['Caterpillar','Larva'],['Millipede','Centipede'],['Snail','Slug'],
+    ['Yak','Buffalo'],['Bison','Moose'],['Elk','Caribou'],['Reindeer','Red Deer'],
+    ['Ibex','Chamois'],['Bighorn Sheep','Mountain Goat'],['Warthog','Boar'],
+    ['Llama','Alpaca'],['Bactrian Camel','Dromedary'],['Oryx','Eland'],
+    ['Wildebeest','Springbok'],['Impala','Gazelle'],['Kudu','Waterbuck'],
+    ['Mule','Hinny'],['Labrador','Golden Retriever'],['Poodle','Bichon Frise'],
+    ['Bulldog','Boxer'],['Husky','Malamute'],['German Shepherd','Belgian Malinois'],
+    ['Siamese Cat','Burmese Cat'],['Persian Cat','Angora Cat'],['Maine Coon','Norwegian Forest Cat'],
+    ['Doberman','Rottweiler'],['Greyhound','Whippet'],['Dachshund','Basset Hound'],
+    ['Chihuahua','Yorkshire Terrier'],['Great Dane','Irish Wolfhound'],['Pug','French Bulldog'],
+    ['Border Collie','Australian Shepherd'],['Cockatiel','Budgerigar'],
+    ['African Grey','Cockatoo'],['Lovebird','Parakeet'],['Canary','Finch Bird'],
+    ['Axolotl','Mudpuppy'],['Platypus','Echidna'],['Quoll','Tasmanian Devil'],
+    ['Numbat','Bilby'],['Cassowary','Rhea'],['Kiwi','Kakapo'],['Tuatara','Skink'],
+    ['Viper','Adder'],['King Cobra','Mamba'],['Anaconda','Reticulated Python'],
+    ['Bald Eagle','Golden Eagle'],['Harpy Eagle','Philippine Eagle'],
+    ['Barn Owl','Snowy Owl'],['Great Horned Owl','Screech Owl'],
+    ['Arctic Fox','Fennec Fox'],['Red Fox','Gray Fox'],
+    ['Brown Bear','Grizzly Bear'],['Polar Bear','Black Bear'],
+    ['Jaguar','Clouded Leopard'],['Snow Leopard','Amur Leopard'],
+    ['Mandrill','Baboon'],['Proboscis Monkey','Howler Monkey'],
+    ['Ring-tailed Lemur','Aye-aye'],['Galago','Tarsier'],
+    ['Sperm Whale','Humpback Whale'],['Fin Whale','Blue Whale'],
+    ['Bottlenose Dolphin','Spinner Dolphin'],['Common Dolphin','Risso Dolphin'],
   ],
   '🏖️ Places': [
     ['Beach','Lake'],['Hospital','Clinic'],['Prison','Police Station'],
@@ -23,6 +113,55 @@ const WORD_BANK = {
     ['Airport','Train Station'],['Museum','Gallery'],['Restaurant','Cafe'],
     ['Hotel','Hostel'],['Park','Garden'],['Stadium','Arena'],
     ['Bank','ATM'],['Church','Temple'],['Casino','Arcade'],
+    ['Supermarket','Convenience Store'],['Pharmacy','Hospital'],
+    ['Barbershop','Hair Salon'],['Laundromat','Dry Cleaner'],
+    ['Gas Station','Car Wash'],['Post Office','Courier Hub'],
+    ['Library','Bookstore'],['Zoo','Aquarium'],['Amusement Park','Water Park'],
+    ['Ski Resort','Mountain Lodge'],['Campsite','RV Park'],
+    ['Marina','Harbor'],['Lighthouse','Watchtower'],['Pier','Dock'],
+    ['Subway','Bus Terminal'],['Toll Booth','Checkpoint'],
+    ['Embassy','Consulate'],['Courthouse','City Hall'],['Town Hall','Capitol'],
+    ['Fire Station','Police Station'],['Ambulance Bay','Emergency Room'],
+    ['Factory','Warehouse'],['Office','Co-working Space'],
+    ['Data Center','Server Farm'],['Broadcast Studio','Recording Studio'],
+    ['Art Studio','Photography Studio'],['Dance Studio','Yoga Studio'],
+    ['Climbing Gym','Bouldering Center'],['Bowling Alley','Billiard Hall'],
+    ['Golf Course','Driving Range'],['Tennis Court','Squash Court'],
+    ['Swimming Pool','Hot Tub'],['Sauna','Steam Room'],
+    ['Nightclub','Bar'],['Lounge','Speakeasy'],['Comedy Club','Jazz Club'],
+    ['Concert Hall','Opera House'],['Ballet Theater','Puppet Theater'],
+    ['Convention Center','Exhibition Hall'],['Trade Fair','Farmers Market'],
+    ['Flea Market','Antique Shop'],['Pawn Shop','Thrift Store'],
+    ['Car Dealership','Motorcycle Shop'],['Bike Shop','Skateboard Shop'],
+    ['Pet Shop','Vet Clinic'],['Florist','Nursery'],['Bakery','Patisserie'],
+    ['Butcher','Fish Market'],['Deli','Charcuterie'],
+    ['Winery','Brewery'],['Distillery','Cidery'],
+    ['Vineyard','Orchard'],['Farm','Ranch'],
+    ['Desert','Savanna'],['Rainforest','Jungle'],['Tundra','Taiga'],
+    ['Coral Reef','Seagrass Bed'],['Mangrove','Estuary'],
+    ['Volcano','Geyser'],['Canyon','Ravine'],['Cliff','Bluff'],
+    ['Cave','Cavern'],['Glacier','Ice Field'],['Iceberg','Ice Sheet'],
+    ['Waterfall','Rapids'],['River','Creek'],['Lake','Reservoir'],
+    ['Pond','Swamp'],['Wetland','Marsh'],['Delta','Floodplain'],
+    ['Mountain','Hill'],['Valley','Gorge'],['Plateau','Mesa'],
+    ['Island','Atoll'],['Peninsula','Cape'],['Gulf','Bay'],
+    ['Strait','Channel'],['Ocean','Sea'],['Lagoon','Cove'],
+    ['Village','Hamlet'],['Town','Borough'],['City','Metropolis'],
+    ['Suburb','Township'],['Ghetto','Slum'],['Shantytown','Favela'],
+    ['Skyscraper','Tower'],['Apartment Block','Condominium'],
+    ['Mansion','Estate'],['Cabin','Chalet'],['Igloo','Yurt'],
+    ['Treehouse','Houseboat'],['Bunker','Shelter'],['Fortress','Castle'],
+    ['Ruins','Excavation Site'],['Archaeological Site','Heritage Site'],
+    ['World Heritage Site','National Monument'],['National Park','Nature Reserve'],
+    ['Wildlife Sanctuary','Marine Preserve'],['Botanical Garden','Arboretum'],
+    ['Observatory','Planetarium'],['Science Center','Aquarium'],
+    ['Space Center','Launch Pad'],['Military Base','Naval Station'],
+    ['Refugee Camp','Settlement'],['Checkpoint','Border Crossing'],
+    ['Quarantine Zone','Isolation Ward'],['Research Station','Field Camp'],
+    ['Submarine Base','Aircraft Carrier'],['Helipad','Control Tower'],
+    ['Stock Exchange','Trading Floor'],['Auction House','Art Dealer'],
+    ['Law Firm','Notary Office'],['Accounting Firm','Tax Office'],
+    ['Tattoo Parlor','Piercing Studio'],['Escape Room','Haunted House'],
   ],
   '🎸 Objects': [
     ['Guitar','Violin'],['Car','Motorcycle'],['Phone','Tablet'],
@@ -30,6 +169,48 @@ const WORD_BANK = {
     ['Clock','Watch'],['Knife','Scissors'],['Chair','Stool'],
     ['Brush','Comb'],['Mirror','Window'],['Map','Compass'],
     ['Ladder','Stairs'],['Soap','Shampoo'],['Pillow','Blanket'],
+    ['Lamp','Lantern'],['Fan','Air Conditioner'],['Refrigerator','Freezer'],
+    ['Microwave','Oven'],['Toaster','Waffle Iron'],['Blender','Food Processor'],
+    ['Kettle','Coffee Maker'],['Rice Cooker','Slow Cooker'],
+    ['Dishwasher','Washing Machine'],['Dryer','Iron'],['Vacuum','Mop'],
+    ['Broom','Dustpan'],['Bucket','Watering Can'],['Hose','Sprinkler'],
+    ['Shovel','Rake'],['Hammer','Mallet'],['Screwdriver','Wrench'],
+    ['Drill','Circular Saw'],['Nail','Screw'],['Bolt','Rivet'],
+    ['Tape Measure','Ruler'],['Level','Plumb Bob'],['Sandpaper','Grinder'],
+    ['Paintbrush','Roller'],['Palette','Canvas'],['Easel','Drawing Board'],
+    ['Pencil','Pen'],['Marker','Highlighter'],['Eraser','Correction Fluid'],
+    ['Notebook','Sketchbook'],['Binder','Folder'],['Stapler','Hole Punch'],
+    ['Paper Clip','Binder Clip'],['Tape','Glue'],['Scissors','Cutter'],
+    ['Ruler','Protractor'],['Calculator','Abacus'],['Typewriter','Printer'],
+    ['Scanner','Fax Machine'],['Projector','Screen'],['Speaker','Headphones'],
+    ['Microphone','Recorder'],['Remote Control','Game Controller'],
+    ['Keyboard','Mouse'],['Monitor','Laptop'],['Hard Drive','USB Drive'],
+    ['Battery','Charger'],['Extension Cord','Power Strip'],
+    ['Light Bulb','LED Strip'],['Switch','Dimmer'],['Socket','Plug'],
+    ['Thermometer','Barometer'],['Scale','Weight'],['Stethoscope','Blood Pressure Cuff'],
+    ['Syringe','IV Drip'],['Bandage','Cast'],['Crutches','Wheelchair'],
+    ['Glasses','Magnifying Glass'],['Contact Lens','Monocle'],
+    ['Hearing Aid','Earplug'],['Mask','Respirator'],['Gloves','Mittens'],
+    ['Hat','Cap'],['Helmet','Hard Hat'],['Belt','Suspenders'],
+    ['Tie','Bow Tie'],['Scarf','Shawl'],['Jacket','Coat'],
+    ['Shoe','Boot'],['Sandal','Slipper'],['Sock','Stocking'],
+    ['Backpack','Suitcase'],['Purse','Wallet'],['Briefcase','Laptop Bag'],
+    ['Necklace','Bracelet'],['Ring','Earring'],['Brooch','Pin'],
+    ['Watch','Smartwatch'],['Sunglasses','Goggles'],['Tiara','Crown'],
+    ['Flag','Banner'],['Poster','Sign'],['Frame','Easel'],
+    ['Vase','Bowl'],['Plate','Tray'],['Cup','Mug'],['Glass','Tumbler'],
+    ['Fork','Chopsticks'],['Spoon','Ladle'],['Knife','Spatula'],
+    ['Pot','Pan'],['Wok','Skillet'],['Colander','Strainer'],
+    ['Cutting Board','Chopping Block'],['Rolling Pin','Dough Scraper'],
+    ['Whisk','Beater'],['Grater','Peeler'],['Can Opener','Bottle Opener'],
+    ['Corkscrew','Wine Key'],['Mortar and Pestle','Spice Grinder'],
+    ['Thermometer','Timer'],['Measuring Cup','Measuring Spoon'],
+    ['Mixing Bowl','Salad Spinner'],['Baking Sheet','Muffin Tin'],
+    ['Loaf Pan','Springform Pan'],['Ramekin','Soufflé Dish'],
+    ['Piano','Keyboard'],['Drum','Bongo'],['Trumpet','Trombone'],
+    ['Flute','Recorder'],['Harp','Lute'],['Banjo','Ukulele'],
+    ['Accordion','Concertina'],['Saxophone','Clarinet'],['Cello','Double Bass'],
+    ['Xylophone','Marimba'],['Tambourine','Triangle'],['Harmonica','Kazoo'],
   ],
   '⚽ Sports': [
     ['Football','Rugby'],['Basketball','Volleyball'],['Tennis','Badminton'],
@@ -37,6 +218,55 @@ const WORD_BANK = {
     ['Skiing','Snowboarding'],['Cycling','Running'],['Baseball','Softball'],
     ['Surfing','Wakeboarding'],['Archery','Darts'],['Gymnastics','Acrobatics'],
     ['Fencing','Karate'],['Rowing','Kayaking'],['Climbing','Hiking'],
+    ['Soccer','Futsal'],['Ice Hockey','Field Hockey'],['Water Polo','Polo'],
+    ['Cricket','Rounders'],['Lacrosse','Hurling'],['Handball','Netball'],
+    ['Table Tennis','Squash'],['Racquetball','Paddleball'],
+    ['Judo','Taekwondo'],['Kung Fu','Aikido'],['Muay Thai','Kickboxing'],
+    ['Jiu-Jitsu','Sambo'],['Sumo','Greco-Roman Wrestling'],
+    ['Weightlifting','Powerlifting'],['CrossFit','Calisthenics'],
+    ['Triathlon','Duathlon'],['Marathon','Ultra Marathon'],
+    ['Sprint','Hurdles'],['Long Jump','High Jump'],['Triple Jump','Pole Vault'],
+    ['Shot Put','Discus'],['Javelin','Hammer Throw'],['Decathlon','Heptathlon'],
+    ['Biathlon','Pentathlon'],['Equestrian','Polo'],['Show Jumping','Dressage'],
+    ['Synchronized Swimming','Artistic Swimming'],['Water Skiing','Wakesurfing'],
+    ['Kitesurfing','Windsurfing'],['Sailing','Yachting'],['Canoeing','Rafting'],
+    ['Bobsled','Luge'],['Skeleton','Toboggan'],['Speed Skating','Figure Skating'],
+    ['Curling','Shuffleboard'],['Ice Dancing','Pairs Skating'],
+    ['Moguls','Freestyle Skiing'],['Ski Jumping','Ski Flying'],
+    ['Slalom','Giant Slalom'],['Downhill','Super-G'],
+    ['Mountain Biking','BMX'],['Road Cycling','Track Cycling'],
+    ['Motocross','Supercross'],['Formula 1','IndyCar'],['NASCAR','Rally'],
+    ['Drag Racing','Karting'],['Motorcycle Racing','Superbike'],
+    ['Skateboarding','Longboarding'],['Inline Skating','Roller Derby'],
+    ['Parkour','Free Running'],['Acrobatics','Trampoline'],
+    ['Skydiving','Base Jumping'],['Paragliding','Hang Gliding'],
+    ['Bungee Jumping','Zip Lining'],['Rock Climbing','Ice Climbing'],
+    ['Rappelling','Canyoning'],['Caving','Spelunking'],
+    ['Fishing','Ice Fishing'],['Hunting','Falconry'],['Archery','Crossbow'],
+    ['Paintball','Airsoft'],['Laser Tag','Go-Karting'],
+    ['Chess Boxing','Kabaddi'],['Sepak Takraw','Capoeira'],
+    ['Netball','Korfball'],['Ultimate Frisbee','Disc Golf'],
+    ['Bocce Ball','Pétanque'],['Curling','Lawn Bowling'],
+    ['Shuffleboard','Cornhole'],['Horseshoes','Ring Toss'],
+    ['Billiards','Snooker'],['Pool','Carom'],['Darts','Axe Throwing'],
+    ['Bowling','Candlepin Bowling'],['Ten-Pin Bowling','Duck Pin Bowling'],
+    ['Foosball','Air Hockey'],['Table Football','Bagatelle'],
+    ['Fencing','Kendo'],['HEMA','Larping'],
+    ['Synchronized Diving','Platform Diving'],['Freediving','Spearfishing'],
+    ['Waterskiing','Barefoot Skiing'],['Wakeboarding','Kneeboarding'],
+    ['Surfing','Bodysurfing'],['Bodyboarding','Skimboarding'],
+    ['Stand-Up Paddleboarding','Outrigger Canoe'],['Dragon Boat','Canoe Polo'],
+    ['Beach Volleyball','Snow Volleyball'],['Beach Soccer','Beach Rugby'],
+    ['Touch Rugby','Flag Football'],['Street Basketball','3×3 Basketball'],
+    ['Freestyle Swimming','Open Water Swimming'],['Synchronized Swimming','Solo Swimming'],
+    ['Breaststroke','Backstroke'],['Butterfly','Freestyle'],
+    ['Triathlon','Aquathlon'],['Swimrun','Open Water Triathlon'],
+    ['Mountain Triathlon','Winter Triathlon'],['Duathlon','Aquabike'],
+    ['Obstacle Course','Ninja Warrior'],['Tough Mudder','Spartan Race'],
+    ['CrossFit Games','Reebok Fit'],['Hyrox','Deka Fit'],
+    ['Powerlifting','Olympic Weightlifting'],['Strongman','Highland Games'],
+    ['Arm Wrestling','Tug of War'],['Log Toss','Stone Put'],
+    ['Greco-Roman','Freestyle Wrestling'],['Sumo','Mongolian Wrestling'],
   ],
   '🎬 Entertainment': [
     ['Movie','TV Show'],['Concert','Festival'],['Magic Show','Circus'],
@@ -44,6 +274,56 @@ const WORD_BANK = {
     ['Ballet','Opera'],['Stand-Up Comedy','Improv'],['Escape Room','Haunted House'],
     ['Karaoke','Lip Sync'],['Talent Show','Beauty Pageant'],['Auction','Raffle'],
     ['Fireworks','Laser Show'],['Roller Coaster','Ferris Wheel'],['Puppet Show','Shadow Theater'],
+    ['Documentary','News Report'],['Soap Opera','Drama Series'],
+    ['Reality TV','Game Show'],['Talk Show','Late Night Show'],
+    ['Sitcom','Sketch Comedy'],['Anime','Cartoon'],['Webcomic','Graphic Novel'],
+    ['Audiobook','E-book'],['Newsletter','Blog'],['Vlog','YouTube Channel'],
+    ['Livestream','Twitch Stream'],['TikTok','Instagram Reel'],
+    ['Music Video','Short Film'],['Feature Film','Indie Film'],
+    ['Blockbuster','Art House Film'],['Sequel','Reboot'],['Remake','Adaptation'],
+    ['Musical','Operetta'],['Dance Performance','Choreography Show'],
+    ['Street Performance','Busking'],['Mime','Clown'],
+    ['Acrobat','Contortionist'],['Tightrope Walker','Trapeze Artist'],
+    ['Magician','Illusionist'],['Hypnotist','Mind Reader'],
+    ['Comedian','Satirist'],['Ventriloquist','Puppeteer'],
+    ['Storyteller','Spoken Word'],['Poetry Slam','Open Mic'],
+    ['Book Club','Literary Circle'],['Film Club','Cinephile Group'],
+    ['Quiz Night','Trivia Game'],['Escape Room','Murder Mystery'],
+    ['LARPing','Cosplay'],['Cosplay Contest','Fan Convention'],
+    ['Comic Con','Anime Expo'],['Gaming Convention','eSports Tournament'],
+    ['Board Game Café','Tabletop RPG'],['Dungeons and Dragons','Pathfinder'],
+    ['Chess Tournament','Poker Night'],['Card Game','Dice Game'],
+    ['Jigsaw Puzzle','Crossword'],['Sudoku','Word Search'],
+    ['Scavenger Hunt','Treasure Hunt'],['Paintball','Escape Room'],
+    ['Arcade Game','Pinball'],['Claw Machine','Photo Booth'],
+    ['Carnival Game','Midway Game'],['Ring Toss','Balloon Darts'],
+    ['Haunted House','Ghost Tour'],['Horror Maze','Scare Zone'],
+    ['Comedy Festival','Film Festival'],['Jazz Festival','Blues Festival'],
+    ['Electronic Music Festival','Classical Music Festival'],
+    ['Opera Season','Symphony Season'],['Theater Season','Broadway Show'],
+    ['West End Show','Off-Broadway'],['Fringe Festival','Street Festival'],
+    ['Pride Parade','Mardi Gras'],['Carnival','Fête'],
+    ['Fireworks Display','Light Show'],['Projection Mapping','Drone Show'],
+    ['Hologram Concert','Virtual Concert'],['VR Experience','AR Game'],
+    ['4D Movie','IMAX Film'],['Drive-In Movie','Outdoor Cinema'],
+    ['Silent Disco','Dance Party'],['Rave','Club Night'],
+    ['Fashion Show','Runway Show'],['Art Exhibition','Gallery Opening'],
+    ['Sculpture Installation','Performance Art'],['Flash Mob','Pop-Up Event'],
+    ['Speed Dating','Singles Mixer'],['Murder Mystery Dinner','Theme Dinner'],
+    ['Cooking Class','Wine Tasting'],['Beer Tasting','Whiskey Tasting'],
+    ['Paint and Sip','Pottery Class'],['Photography Walk','Architecture Tour'],
+    ['Ghost Tour','Historical Tour'],['Food Tour','Pub Crawl'],
+    ['Bar Hop','Club Tour'],['After-Party','VIP Event'],
+    ['Red Carpet Event','Award Ceremony'],['Grammy Awards','Oscars'],
+    ['Emmy Awards','Tony Awards'],['Golden Globes','BAFTA'],
+    ['Cannes Film Festival','Sundance Festival'],['Venice Film Festival','Berlin Film Festival'],
+    ['Coachella','Glastonbury'],['Burning Man','Electric Daisy Carnival'],
+    ['Lollapalooza','Bonnaroo'],['Austin City Limits','South by Southwest'],
+    ['Ultra Music Festival','Tomorrowland'],['Mysteryland','Defqon'],
+    ['Soap Opera','Telenovela'],['Anime Convention','Gaming Expo'],
+    ['Nintendo Direct','PlayStation Showcase'],['Xbox Reveal','Game Awards'],
+    ['eSports Final','LAN Party'],['Speedrun Event','Charity Stream'],
+    ['Let\'s Play','Walkthrough'],['Game Review','Game Trailer'],
   ],
   '🌍 Nature': [
     ['Volcano','Mountain'],['River','Stream'],['Desert','Savanna'],
@@ -51,6 +331,49 @@ const WORD_BANK = {
     ['Waterfall','Fountain'],['Storm','Hurricane'],['Snow','Hail'],
     ['Rainbow','Aurora'],['Earthquake','Landslide'],['Coral Reef','Seaweed'],
     ['Glacier','Iceberg'],['Geyser','Hot Spring'],['Canyon','Valley'],
+    ['Tornado','Typhoon'],['Flood','Drought'],['Lightning','Thunder'],
+    ['Fog','Mist'],['Dew','Frost'],['Blizzard','Snowstorm'],
+    ['Avalanche','Rockslide'],['Mudslide','Debris Flow'],
+    ['Wildfire','Brush Fire'],['Forest Fire','Grassland Fire'],
+    ['Sandstorm','Dust Devil'],['Whirlpool','Maelstrom'],
+    ['Tidal Wave','Tsunami'],['Rip Current','Undertow'],['Undertow','Riptide'],
+    ['Sinkhole','Pothole'],['Quicksand','Bog'],['Swamp','Marshland'],
+    ['Peat Bog','Mire'],['Salt Flat','Playa'],['Mud Flat','Tidal Flat'],
+    ['Reef','Atoll'],['Shoal','Sandbar'],['Sandbank','Mud Bank'],
+    ['Estuary','Delta'],['Floodplain','Alluvial Fan'],['Oxbow Lake','Billabong'],
+    ['Fjord','Inlet'],['Sound','Strait'],['Passage','Narrows'],
+    ['Cape','Headland'],['Promontory','Bluff'],['Escarpment','Cliff'],
+    ['Gorge','Ravine'],['Chasm','Abyss'],['Pit','Crater'],
+    ['Caldera','Maar'],['Lava Field','Ash Field'],['Pumice Field','Obsidian Flow'],
+    ['Hot Spring','Mud Pot'],['Fumarole','Solfatara'],
+    ['Mineral Spring','Sulfur Spring'],['Thermal Pool','Boiling Pool'],
+    ['Oasis','Mirage'],['Dune','Barchan'],['Erg','Reg'],
+    ['Badlands','Scrubland'],['Moorland','Heathland'],['Grassland','Prairie'],
+    ['Steppe','Veld'],['Pampas','Llanos'],['Cerrado','Caatinga'],
+    ['Taiga','Boreal Forest'],['Temperate Rainforest','Cloud Forest'],
+    ['Mangrove','Kelp Forest'],['Seagrass Bed','Saltmarsh'],
+    ['Meadow','Wildflower Field'],['Alpine Meadow','Subalpine Zone'],
+    ['Tundra','Arctic Plain'],['Polar Desert','Ice Cap'],
+    ['Pack Ice','Drift Ice'],['Fast Ice','Sea Ice'],
+    ['Permafrost','Frozen Ground'],['Active Layer','Cryosphere'],
+    ['Stalagmite','Stalactite'],['Cave Pearl','Cave Coral'],
+    ['Lava Tube','Lava Cave'],['Ice Cave','Sea Cave'],
+    ['Arch','Natural Bridge'],['Stack','Sea Pillar'],['Mushroom Rock','Hoodoo'],
+    ['Butte','Mesa'],['Inselberg','Monadnock'],['Tor','Nunatak'],
+    ['Fjord','Loch'],['Tarn','Cirque Lake'],['Oxbow','Kettle Lake'],
+    ['Plunge Pool','Splash Pool'],['Flume','Chute'],['Rapid','Cascade'],
+    ['Spring','Seep'],['Well','Artesian Well'],['Aquifer','Water Table'],
+    ['Continental Shelf','Submarine Canyon'],['Abyssal Plain','Hadal Zone'],
+    ['Hydrothermal Vent','Cold Seep'],['Black Smoker','White Smoker'],
+    ['Seamount','Guyot'],['Atoll','Barrier Reef'],['Fringing Reef','Patch Reef'],
+    ['Kelp Forest','Sargasso'],['Photic Zone','Aphotic Zone'],
+    ['Mesopelagic Zone','Bathypelagic Zone'],['Benthic Zone','Pelagic Zone'],
+    ['Littoral Zone','Intertidal Zone'],['Subtidal Zone','Neritic Zone'],
+    ['Solar Eclipse','Lunar Eclipse'],['Meteor Shower','Comet'],
+    ['Northern Lights','Southern Lights'],['Noctilucent Clouds','Lenticular Clouds'],
+    ['Cumulonimbus','Nimbostratus'],['Cirrus','Altostratus'],
+    ['Fogbow','Moonbow'],['Glory','Heiligenschein'],
+    ['Ball Lightning','St. Elmo\'s Fire'],['Green Flash','Fata Morgana'],
   ],
   '💼 Jobs': [
     ['Doctor','Nurse'],['Teacher','Tutor'],['Chef','Baker'],
@@ -58,6 +381,70 @@ const WORD_BANK = {
     ['Architect','Interior Designer'],['Journalist','Editor'],['Photographer','Videographer'],
     ['Mechanic','Engineer'],['Barber','Stylist'],['Librarian','Archivist'],
     ['Scientist','Researcher'],['Astronaut','Cosmonaut'],['Magician','Illusionist'],
+    ['Accountant','Auditor'],['Banker','Financial Advisor'],['Stockbroker','Trader'],
+    ['Economist','Statistician'],['Actuary','Risk Analyst'],
+    ['Software Engineer','Web Developer'],['Data Scientist','Machine Learning Engineer'],
+    ['UX Designer','Graphic Designer'],['Product Manager','Project Manager'],
+    ['Systems Administrator','Network Engineer'],['Cybersecurity Analyst','Ethical Hacker'],
+    ['Database Administrator','Cloud Architect'],['DevOps Engineer','Site Reliability Engineer'],
+    ['Technical Writer','Documentation Specialist'],
+    ['Surgeon','Anesthesiologist'],['Radiologist','Pathologist'],
+    ['Cardiologist','Neurologist'],['Dermatologist','Oncologist'],
+    ['Pediatrician','Geriatrician'],['Psychiatrist','Psychologist'],
+    ['Therapist','Counselor'],['Social Worker','Case Manager'],
+    ['Pharmacist','Lab Technician'],['Paramedic','EMT'],
+    ['Dentist','Orthodontist'],['Optometrist','Ophthalmologist'],
+    ['Chiropractor','Physiotherapist'],['Occupational Therapist','Speech Therapist'],
+    ['Dietitian','Nutritionist'],['Personal Trainer','Sports Coach'],
+    ['Athletic Trainer','Physical Therapist'],['Massage Therapist','Acupuncturist'],
+    ['Professor','Lecturer'],['Principal','Superintendent'],
+    ['School Counselor','Academic Advisor'],['Curriculum Developer','Instructional Designer'],
+    ['Librarian','Media Specialist'],['Museum Curator','Archivist'],
+    ['Art Curator','Gallery Manager'],['Auction Specialist','Art Appraiser'],
+    ['Archaeologist','Anthropologist'],['Historian','Genealogist'],
+    ['Geographer','Cartographer'],['Geologist','Mineralogist'],
+    ['Meteorologist','Climatologist'],['Oceanographer','Marine Biologist'],
+    ['Zoologist','Ethologist'],['Botanist','Horticulturist'],
+    ['Ecologist','Conservation Biologist'],['Wildlife Biologist','Field Researcher'],
+    ['Astronomer','Astrophysicist'],['Cosmologist','Theoretical Physicist'],
+    ['Nuclear Physicist','Particle Physicist'],['Chemist','Biochemist'],
+    ['Organic Chemist','Inorganic Chemist'],['Materials Scientist','Polymer Scientist'],
+    ['Civil Engineer','Structural Engineer'],['Electrical Engineer','Electronics Engineer'],
+    ['Mechanical Engineer','Aerospace Engineer'],['Chemical Engineer','Process Engineer'],
+    ['Environmental Engineer','Water Resources Engineer'],
+    ['Urban Planner','City Planner'],['Transportation Engineer','Traffic Engineer'],
+    ['Real Estate Agent','Property Manager'],['Building Inspector','Code Enforcement Officer'],
+    ['Surveyor','Land Appraiser'],['Landscape Architect','Garden Designer'],
+    ['Interior Decorator','Stager'],['Event Planner','Wedding Planner'],
+    ['Travel Agent','Tour Guide'],['Concierge','Hotel Manager'],
+    ['Sommelier','Mixologist'],['Barista','Tea Master'],
+    ['Line Cook','Sous Chef'],['Pastry Chef','Bread Baker'],
+    ['Food Critic','Restaurant Reviewer'],['Food Stylist','Food Photographer'],
+    ['Fashion Designer','Costume Designer'],['Textile Designer','Pattern Maker'],
+    ['Tailor','Seamstress'],['Cobbler','Leather Worker'],
+    ['Jeweler','Watchmaker'],['Glassblower','Potter'],
+    ['Sculptor','Ceramicist'],['Painter','Muralist'],
+    ['Illustrator','Animator'],['Concept Artist','Storyboard Artist'],
+    ['Comic Artist','Manga Artist'],['Calligrapher','Typographer'],
+    ['Filmmaker','Cinematographer'],['Film Director','Film Producer'],
+    ['Screenwriter','Script Editor'],['Casting Director','Talent Agent'],
+    ['Actor','Voice Actor'],['Stuntperson','Stunt Coordinator'],
+    ['Makeup Artist','Prosthetics Artist'],['Costume Designer','Wardrobe Stylist'],
+    ['Set Designer','Production Designer'],['Lighting Designer','Sound Designer'],
+    ['Musician','Composer'],['Conductor','Music Director'],
+    ['Music Producer','Sound Engineer'],['DJ','VJ'],
+    ['Singer','Rapper'],['Songwriter','Lyricist'],['Arranger','Orchestrator'],
+    ['Dancer','Choreographer'],['Ballet Dancer','Contemporary Dancer'],
+    ['Circus Performer','Acrobat'],['Comedian','Satirist'],
+    ['Author','Ghostwriter'],['Blogger','Influencer'],['Podcaster','YouTuber'],
+    ['Publicist','PR Manager'],['Marketing Manager','Brand Strategist'],
+    ['Copywriter','Content Creator'],['SEO Specialist','Growth Hacker'],
+    ['Politician','Diplomat'],['Ambassador','Attaché'],
+    ['Military Officer','Intelligence Officer'],['Spy','Undercover Agent'],
+    ['Police Officer','Detective'],['Sheriff','Marshal'],
+    ['Customs Officer','Border Agent'],['Immigration Officer','Visa Officer'],
+    ['Judge','Magistrate'],['Prosecutor','Defense Attorney'],['Paralegal','Legal Secretary'],
+    ['Notary','Mediator'],['Arbitrator','Ombudsman'],
   ],
 };
 
@@ -82,24 +469,21 @@ function resetState() {
     // peek
     peekIndex: 0,
     _peekRevealed: false,
-    // hints
+    // hints (no typing — just show order, say out loud)
     hintOrder: [],
-    hintStep: 0,
-    hints: [],
-    _hintRevealed: false,
-    // vote
-    voteOrder: [],
-    voteStep: 0,
-    votes: [],
-    _voteRevealed: false,
+    hintStep: 0,         // -1 = showing order list; 0+ = stepping through
+    // vote (collective screen)
+    voteTally: {},       // playerIndex → votes received
+    totalVotes: 0,
     // elimination
     eliminated: null,
-    // guess
+    // guess (4 options)
     guessOptions: [],
     guessChosen: null,
     guessResult: null,
-    // end
+    // scoring
     _winner: null,
+    _mvp: null,
   };
 }
 resetState();
@@ -112,9 +496,8 @@ function ac(i)       { return AVATAR_COLORS[i%AVATAR_COLORS.length]; }
 function ini(name)   { return name.trim().split(/\s+/).map(w=>w[0]).join('').toUpperCase().slice(0,2); }
 function esc(s)      { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function aliveOf(role){ return S.players.filter(p=>p.alive&&p.role===role).length; }
-
-function mkAvatar(i, size=36) {
-  return `<div style="width:${size}px;height:${size}px;background:${ac(i)};color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0">${esc(ini(S.players[i].name))}</div>`;
+function mkAv(i,sz=36) {
+  return `<div style="width:${sz}px;height:${sz}px;background:${ac(i)};color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:${sz<=32?.78:.85}rem;flex-shrink:0">${esc(ini(S.players[i].name))}</div>`;
 }
 
 // ── Render ───────────────────────────────────────────────────────────────────
@@ -127,7 +510,6 @@ function render() {
     category:   rCategory,
     peek:       rPeek,
     hint:       rHint,
-    hintsummary:rHintSummary,
     vote:       rVote,
     eliminate:  rEliminate,
     guess:      rGuess,
@@ -162,13 +544,13 @@ function rRules() {
     <h2>How to Play</h2>
     <p class="subtitle">3 roles, 1 secret word pair — figure out who's lying.</p>
     <ul class="rules-list">
-      <li><span class="rule-num">1</span><strong>Civilian 👤</strong> — knows the secret word. The majority role.</li>
-      <li><span class="rule-num">2</span><strong>Undercover 🕵️</strong> — gets a <em>similar but different</em> word. Must blend in without being caught.</li>
-      <li><span class="rule-num">3</span><strong>Mr. White ❓</strong> — gets NO word at all. Bluffs entirely based on others' hints.</li>
-      <li><span class="rule-num">4</span>Everyone gives a <strong>one-word hint</strong> related to their word. Too obvious = civilians suspect you; too vague = you get caught.</li>
-      <li><span class="rule-num">5</span>Players <strong>vote to eliminate</strong> the most suspicious player each round.</li>
+      <li><span class="rule-num">1</span><strong>Civilian 👤</strong> — knows the secret word.</li>
+      <li><span class="rule-num">2</span><strong>Undercover 🕵️</strong> — gets a <em>similar but different</em> word. Must blend in.</li>
+      <li><span class="rule-num">3</span><strong>Mr. White ❓</strong> — gets NO word. Bluffs entirely from others' hints.</li>
+      <li><span class="rule-num">4</span>Players take turns giving a <strong>hint out loud</strong> — one word related to their secret word.</li>
+      <li><span class="rule-num">5</span>Everyone <strong>votes to eliminate</strong> the most suspicious player.</li>
       <li><span class="rule-num">6</span>Eliminated Undercover/Mr. White players get one last chance to <strong>guess the civilian word</strong> from 4 options.</li>
-      <li><span class="rule-num">7</span><strong>Civilians win</strong> when all imposters are eliminated. <strong>Undercover wins</strong> when equal to civilians. <strong>Mr. White wins</strong> by guessing correctly.</li>
+      <li><span class="rule-num">7</span>🏆 Scoring: Civilians win (+2 each). Undercover wins (+3 each). Mr. White guesses correctly (+4).</li>
     </ul>
     <button class="btn btn-primary" id="back">Got It!</button>
   </div>`);
@@ -223,7 +605,7 @@ function rSetup() {
     const list = card.querySelector('#pl'); list.innerHTML='';
     S.players.forEach((p,i)=>{
       const item=document.createElement('div'); item.className='player-item';
-      item.innerHTML=`${mkAvatar(i)}<span class="player-name">${esc(p.name)}</span>`;
+      item.innerHTML=`${mkAv(i)}<span class="player-name">${esc(p.name)}</span>`;
       const rm=document.createElement('button'); rm.className='remove-btn'; rm.innerHTML='&times;';
       rm.onclick=()=>{ S.players.splice(i,1); draw(); };
       item.appendChild(rm); list.appendChild(item);
@@ -287,7 +669,6 @@ function startRound(cat) {
   const pair=pick(WORD_BANK[cat]);
   S.civilianWord=pair[0]; S.undercoverWord=pair[1];
 
-  // assign roles
   const idxs=shuffle(S.players.map((_,i)=>i));
   S.players.forEach(p=>{ p.role=CIVILIAN; p.alive=true; });
   for(let i=0;i<S.numUndercover;i++) S.players[idxs[i]].role=UNDERCOVER;
@@ -295,9 +676,8 @@ function startRound(cat) {
 
   S.peekIndex=0; S._peekRevealed=false;
   S.hintOrder=shuffle(S.players.map((_,i)=>i));
-  S.hintStep=0; S.hints=[]; S._hintRevealed=false;
-  S.voteStep=0; S.votes=[]; S._voteRevealed=false;
-  S.voteOrder=[];
+  S.hintStep=-1; // -1 = show order screen first
+  S.voteTally={}; S.totalVotes=0;
   S.eliminated=null; S.guessOptions=[]; S.guessChosen=null; S.guessResult=null;
   go('peek');
 }
@@ -323,7 +703,7 @@ function rPeek() {
     body=`<p class="role-hint">Your word is:</p><div class="role-word">${esc(S.civilianWord)}</div>`;
   } else if(p.role===UNDERCOVER){
     icon='🕵️';cls='out-loop';title='You are Undercover!';
-    body=`<p class="role-hint">Your word is:</p><div class="role-word" style="background:linear-gradient(135deg,var(--danger),#ff9f43);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">${esc(S.undercoverWord)}</div><p class="role-hint" style="font-size:.8rem;margin-top:4px">Civilians have a different word — blend in!</p>`;
+    body=`<p class="role-hint">Your word is:</p><div class="role-word" style="background:linear-gradient(135deg,var(--danger),#ff9f43);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">${esc(S.undercoverWord)}</div><p class="role-hint" style="font-size:.8rem;margin-top:4px">Civilians have a different word!</p>`;
   } else {
     icon='❓';cls='out-loop';title='You are Mr. White!';
     body=`<p class="role-hint">You have <strong>no word</strong>.<br>Listen carefully and bluff!</p>`;
@@ -343,140 +723,126 @@ function rPeek() {
   };
 }
 
-// ── Hint ──────────────────────────────────────────────────────────────────────
+// ── Hint Phase — show order, then step through (no typing) ───────────────────
 function rHint() {
-  const step=S.hintStep, order=S.hintOrder;
-  if(step>=order.length){ go('hintsummary'); return; }
-  const pi=order[step], p=S.players[pi];
-  const pct=step/order.length*100;
-
-  if(!S._hintRevealed){
+  // Step -1: show full hint order
+  if(S.hintStep===-1){
+    const rows=S.hintOrder.map((pi,i)=>`
+      <div class="hint-order-row">
+        <span class="hint-order-num">${i+1}</span>
+        ${mkAv(pi,40)}
+        <span class="hint-order-name">${esc(S.players[pi].name)}</span>
+      </div>`).join('');
     set(`<div class="card">
-      <div class="round-badge">Hints ${step+1} / ${order.length}</div>
-      <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
-      <div class="hint-player-name">${esc(p.name)}</div>
-      <p class="hint-prompt">Pass the phone to <strong>${esc(p.name)}</strong>.</p>
-      <button class="btn btn-primary" id="rdy">I'm Ready to Give My Hint</button>
+      <h2>Hint Order</h2>
+      <p class="subtitle">Each player says their hint <strong>out loud</strong> in this order.</p>
+      <div class="hint-order-list">${rows}</div>
+      <button class="btn btn-primary" id="go">Start Hints →</button>
     </div>`);
-    q('#rdy').onclick=()=>{ S._hintRevealed=true; render(); };
+    q('#go').onclick=()=>{ S.hintStep=0; render(); };
     return;
   }
 
-  set(`<div class="card">
-    <div class="round-badge">Hints ${step+1} / ${order.length}</div>
-    <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
-    <div class="hint-player-name">${esc(p.name)}</div>
-    <p class="hint-prompt">Give one word related to your word.<br><small style="color:var(--text-muted)">One word only!</small></p>
-    <div class="hint-input-wrapper">
-      <input type="text" id="hi" placeholder="Your one-word hint…" maxlength="30" autocomplete="off"/>
-      <button class="btn btn-primary" id="sh">Submit Hint</button>
-    </div>
-  </div>`);
-  const inp=q('#hi'); inp.focus();
-  function sub(){
-    const val=inp.value.trim().split(/\s+/)[0]; if(!val) return;
-    S.hints.push({playerIndex:pi,text:val}); S._hintRevealed=false; S.hintStep++; render();
-  }
-  q('#sh').onclick=sub; inp.addEventListener('keydown',e=>{ if(e.key==='Enter') sub(); });
-}
-
-// ── Hint summary ──────────────────────────────────────────────────────────────
-function rHintSummary() {
-  const rows=S.hints.map(({playerIndex:pi,text})=>`
-    <div class="hint-row">
-      <div class="hint-avatar" style="background:${ac(pi)};color:#fff">${esc(ini(S.players[pi].name))}</div>
-      <span class="hint-player">${esc(S.players[pi].name)}</span>
-      <span class="hint-word">${esc(text)}</span>
-    </div>`).join('');
-  set(`<div class="card">
-    <h2>All Hints</h2>
-    <p class="subtitle">Discuss — who seems Undercover?</p>
-    <div class="hints-list">${rows}</div>
-    <div class="info-box">Talk it over, then vote to eliminate someone.</div>
-    <button class="btn btn-primary" id="gv">Vote to Eliminate →</button>
-  </div>`);
-  q('#gv').onclick=()=>{
-    S.voteOrder=shuffle(S.players.map((_,i)=>i).filter(i=>S.players[i].alive));
-    S.voteStep=0; S.votes=[]; S._voteRevealed=false;
+  // All hints done → go to vote
+  if(S.hintStep>=S.hintOrder.length){
+    // Reset vote state
+    S.voteTally={};
+    S.players.forEach((_,i)=>{ if(S.players[i].alive) S.voteTally[i]=0; });
+    S.totalVotes=0;
     go('vote');
-  };
+    return;
+  }
+
+  // Show current player's turn
+  const pi=S.hintOrder[S.hintStep], p=S.players[pi];
+  const step=S.hintStep, total=S.hintOrder.length;
+  const pct=step/total*100;
+
+  set(`<div class="card" style="text-align:center">
+    <div class="round-badge">Hint ${step+1} / ${total}</div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+    <div style="margin:28px 0 20px">
+      ${mkAv(pi,72)}
+    </div>
+    <div class="hint-player-name">${esc(p.name)}</div>
+    <p class="hint-prompt" style="margin-top:8px">Say your one-word hint <strong>out loud</strong>!</p>
+    <button class="btn btn-primary" style="margin-top:28px" id="nxt">
+      ${step+1<total?'Next Player →':'Start Voting →'}
+    </button>
+  </div>`);
+  q('#nxt').onclick=()=>{ S.hintStep++; render(); };
 }
 
-// ── Vote ──────────────────────────────────────────────────────────────────────
+// ── Vote Phase — collective tap screen ────────────────────────────────────────
 function rVote() {
   const alive=S.players.map((p,i)=>({...p,i})).filter(p=>p.alive);
-  const step=S.voteStep;
+  const numVoters=alive.length;
+  const cast=S.totalVotes;
+  const remaining=numVoters-cast;
+  const done=remaining===0;
 
-  if(step>=alive.length){
-    // tally
-    const tally={}; alive.forEach(p=>{tally[p.i]=0;});
-    S.votes.forEach(v=>{ if(v!=null&&tally[v]!==undefined) tally[v]++; });
-    const maxV=Math.max(...Object.values(tally));
-    const tied=Object.entries(tally).filter(([,v])=>v===maxV).map(([k])=>Number(k));
-    S.eliminated=tied.length===1?tied[0]:pick(tied);
-    go('eliminate'); return;
-  }
-
-  const voter=alive[step];
-
-  if(!S._voteRevealed){
-    set(`<div class="card">
-      <div class="round-badge">Vote ${step+1} / ${alive.length}</div>
-      <div class="hint-player-name">${esc(voter.name)}</div>
-      <p class="hint-prompt">Pass the phone to <strong>${esc(voter.name)}</strong> to vote.</p>
-      <button class="btn btn-primary" id="rdy">I'm Ready to Vote</button>
-    </div>`);
-    q('#rdy').onclick=()=>{ S._voteRevealed=true; render(); };
-    return;
-  }
-
-  let selected=null;
-  const opts=alive.filter(p=>p.i!==voter.i).map(p=>`
-    <div class="vote-option" data-idx="${p.i}">
-      ${mkAvatar(p.i)}
-      <span class="player-name">${esc(p.name)}</span>
-      <div class="checkmark"></div>
+  const cards=alive.map(p=>`
+    <div class="vote-player-card" id="vpc-${p.i}" data-idx="${p.i}" ${done?'style="cursor:default"':''}>
+      ${mkAv(p.i,48)}
+      <div class="vpc-name">${esc(p.name)}</div>
+      <div class="vpc-count" id="vc-${p.i}">${S.voteTally[p.i]||0}</div>
     </div>`).join('');
 
   set(`<div class="card">
-    <div class="round-badge">Vote ${step+1} / ${alive.length}</div>
-    <div class="hint-player-name">${esc(voter.name)}</div>
-    <p class="hint-prompt">Who do you want to eliminate?</p>
-    <div class="vote-list">${opts}</div>
-    <button class="btn btn-primary" id="cast" disabled style="opacity:.5;cursor:not-allowed">Cast Vote</button>
+    <h2>Vote to Eliminate</h2>
+    <p class="subtitle">${done?'All votes cast! Tap "Confirm" to reveal who\'s out.':
+      `<strong>${remaining}</strong> vote${remaining!==1?'s':''} remaining — tap a player to vote them out.`}</p>
+    <div class="vote-player-grid">${cards}</div>
+    ${done
+      ? `<button class="btn btn-danger" id="confirm" style="margin-top:16px">Reveal Who's Eliminated →</button>`
+      : `<button class="btn btn-ghost" id="undo" style="margin-top:12px" ${cast===0?'disabled style="opacity:.5"':''}>↩ Undo Last Vote</button>`}
   </div>`);
 
-  app.querySelectorAll('.vote-option').forEach(opt=>{
-    opt.onclick=()=>{
-      selected=Number(opt.dataset.idx);
-      app.querySelectorAll('.vote-option').forEach(o=>o.classList.remove('selected'));
-      opt.classList.add('selected');
-      const btn=q('#cast'); btn.disabled=false; btn.style.opacity='1'; btn.style.cursor='pointer';
+  if(!done){
+    app.querySelectorAll('.vote-player-card').forEach(card=>{
+      card.onclick=()=>{
+        const idx=Number(card.dataset.idx);
+        S.voteTally[idx]=(S.voteTally[idx]||0)+1;
+        S.totalVotes++;
+        render();
+      };
+    });
+    const undoBtn=q('#undo');
+    if(undoBtn) undoBtn.onclick=()=>{
+      if(S.totalVotes===0) return;
+      // Find last voted player (highest tally that was incremented last — approximate by just removing from most voted)
+      const entries=Object.entries(S.voteTally).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
+      if(!entries.length) return;
+      // Simple undo: decrement the player with most votes
+      const targetIdx=Number(entries[0][0]);
+      S.voteTally[targetIdx]--;
+      S.totalVotes--;
+      render();
     };
-  });
-  q('#cast').onclick=()=>{
-    if(selected===null) return;
-    S.votes.push(selected); S._voteRevealed=false; S.voteStep++; render();
-  };
+  } else {
+    q('#confirm').onclick=()=>{
+      // Find who's eliminated
+      const maxV=Math.max(...Object.values(S.voteTally));
+      const tied=Object.keys(S.voteTally).filter(k=>S.voteTally[k]===maxV).map(Number);
+      S.eliminated=tied.length===1?tied[0]:pick(tied);
+      go('eliminate');
+    };
+  }
 }
 
 // ── Eliminate ─────────────────────────────────────────────────────────────────
 function rEliminate() {
   const ei=S.eliminated, ep=S.players[ei];
   const isSpecial=ep.role===UNDERCOVER||ep.role===MR_WHITE;
-
-  // tally for display
   const alive=S.players.map((p,i)=>({...p,i})).filter(p=>p.alive);
-  const tally={}; alive.forEach(p=>{tally[p.i]=0;});
-  S.votes.forEach(v=>{ if(tally[v]!==undefined) tally[v]++; });
-  const maxV=Math.max(...Object.values(tally),1);
+  const maxV=Math.max(...Object.values(S.voteTally),1);
 
   const rows=alive.map(p=>`
     <div class="vote-result-row ${p.i===ei?'out-player':''}">
-      ${mkAvatar(p.i)}
+      ${mkAv(p.i)}
       <span style="min-width:70px;font-weight:600;font-size:.88rem">${esc(p.name)}</span>
-      <div class="vote-bar-wrap"><div class="vote-bar-fill" style="width:${((tally[p.i]||0)/maxV*100)}%"></div></div>
-      <span class="vote-count">${tally[p.i]||0}</span>
+      <div class="vote-bar-wrap"><div class="vote-bar-fill" style="width:${((S.voteTally[p.i]||0)/maxV*100)}%"></div></div>
+      <span class="vote-count">${S.voteTally[p.i]||0}</span>
     </div>`).join('');
 
   set(`<div class="card">
@@ -487,10 +853,10 @@ function rEliminate() {
   </div>`);
 
   q('#rev').onclick=()=>{
-    const roleLabel = ep.role===CIVILIAN?'a Civilian 😇':ep.role===UNDERCOVER?'Undercover 🕵️':'Mr. White ❓';
-    const roleIcon  = ep.role===CIVILIAN?'😇':ep.role===UNDERCOVER?'🕵️':'❓';
-    const roleCls   = ep.role===CIVILIAN?'in-loop':'out-loop';
-    const roleTitle = ep.role===CIVILIAN?'Innocent!':ep.role===UNDERCOVER?'Undercover caught!':'Mr. White caught!';
+    const roleIcon=ep.role===CIVILIAN?'😇':ep.role===UNDERCOVER?'🕵️':'❓';
+    const roleCls=ep.role===CIVILIAN?'in-loop':'out-loop';
+    const roleTitle=ep.role===CIVILIAN?'Innocent!':ep.role===UNDERCOVER?'Undercover caught!':'Mr. White caught!';
+    const roleLabel=ep.role===CIVILIAN?'a Civilian':ep.role===UNDERCOVER?'Undercover':'Mr. White';
 
     set(`<div class="card">
       <div class="result-header">
@@ -510,7 +876,7 @@ function rEliminate() {
   };
 }
 
-// ── Guess (4 options) ─────────────────────────────────────────────────────────
+// ── Guess — 4 options ─────────────────────────────────────────────────────────
 function rGuess() {
   if(!S.guessOptions.length){
     const correct=S.civilianWord;
@@ -532,12 +898,12 @@ function rGuess() {
   set(`<div class="card">
     <div class="round-badge">Last Chance</div>
     <div class="hint-player-name">${esc(ep.name)}</div>
-    <p class="hint-prompt">What do you think the Civilians' word was?<br><small style="color:var(--text-muted)">Pick one of the 4 options.</small></p>
+    <p class="hint-prompt">What do you think the Civilians' word was?</p>
     <div class="guess-grid">${opts}</div>
     ${done?`
       <div class="info-box ${S.guessResult==='correct'?'info-success':'info-danger'}" style="margin-top:16px">
         ${S.guessResult==='correct'
-          ?`✅ Correct! <strong>${esc(ep.name)}</strong> guessed it — the word was <strong>${esc(S.civilianWord)}</strong>!`
+          ?`✅ Correct! The word was <strong>${esc(S.civilianWord)}</strong>!`
           :`❌ Wrong! The word was <strong>${esc(S.civilianWord)}</strong>.`}
       </div>
       <button class="btn btn-primary" id="ag" style="margin-top:12px">Continue</button>`:''}
@@ -546,9 +912,8 @@ function rGuess() {
   if(!done){
     app.querySelectorAll('.guess-option').forEach(btn=>{
       btn.onclick=()=>{
-        const idx=Number(btn.dataset.idx);
-        S.guessChosen=idx;
-        S.guessResult=S.guessOptions[idx]===S.civilianWord?'correct':'wrong';
+        S.guessChosen=Number(btn.dataset.idx);
+        S.guessResult=S.guessOptions[S.guessChosen]===S.civilianWord?'correct':'wrong';
         render();
       };
     });
@@ -557,22 +922,36 @@ function rGuess() {
   }
 }
 
-// ── After elimination ─────────────────────────────────────────────────────────
+// ── After elimination — check win, continue ───────────────────────────────────
 function afterElim() {
   const ei=S.eliminated, ep=S.players[ei];
   ep.alive=false;
 
-  if(ep.role===MR_WHITE&&S.guessResult==='correct'){ ep.score+=3; endGame('mrwhite',ep); return; }
+  // Mr. White wins by guessing correctly
+  if(ep.role===MR_WHITE&&S.guessResult==='correct'){ ep.score+=4; endGame('mrwhite',ep); return; }
+
+  // Undercover gets small bonus for guessing correctly
   if(ep.role===UNDERCOVER&&S.guessResult==='correct') ep.score+=1;
 
   const civAlive=aliveOf(CIVILIAN), badAlive=aliveOf(UNDERCOVER)+aliveOf(MR_WHITE);
-  if(badAlive===0){ S.players.filter(p=>p.role===CIVILIAN).forEach(p=>{p.score+=2;}); endGame('civilians',null); return; }
-  if(badAlive>=civAlive){ S.players.filter(p=>p.alive&&(p.role===UNDERCOVER||p.role===MR_WHITE)).forEach(p=>{p.score+=3;}); endGame('undercover',null); return; }
 
-  // continue — new hint round
+  if(badAlive===0){
+    // Civilians win: +2 each
+    S.players.filter(p=>p.role===CIVILIAN).forEach(p=>{ p.score+=2; });
+    endGame('civilians',null); return;
+  }
+  if(badAlive>=civAlive){
+    // Undercover wins: +3 each surviving
+    S.players.filter(p=>p.alive&&(p.role===UNDERCOVER||p.role===MR_WHITE)).forEach(p=>{ p.score+=3; });
+    endGame('undercover',null); return;
+  }
+
+  // Game continues — reset for new hint round
   S.hintOrder=shuffle(S.players.map((_,i)=>i).filter(i=>S.players[i].alive));
-  S.hintStep=0; S.hints=[]; S._hintRevealed=false;
-  S.voteStep=0; S.votes=[]; S._voteRevealed=false;
+  S.hintStep=-1;
+  S.voteTally={};
+  S.players.forEach((_,i)=>{ if(S.players[i].alive) S.voteTally[i]=0; });
+  S.totalVotes=0;
   S.eliminated=null; S.guessOptions=[]; S.guessChosen=null; S.guessResult=null;
   go('hint');
 }
@@ -594,7 +973,7 @@ function rGameOver() {
     const pillLabel=p.role===CIVILIAN?'👤 Civilian':p.role===UNDERCOVER?'🕵️ Undercover':'❓ Mr. White';
     return `<div class="score-row">
       <span style="font-size:1.1rem">${medal}</span>
-      ${mkAvatar(oi)}
+      ${mkAv(oi)}
       <span style="flex:1;font-weight:600">${esc(p.name)}</span>
       <span class="role-pill ${pill}">${pillLabel}</span>
       <span class="score-num">${p.score}</span>

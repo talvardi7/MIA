@@ -51,6 +51,26 @@
 
     .back-link { display:inline-flex; align-items:center; gap:6px; color:var(--text-muted); font-size:.85rem; text-decoration:none; margin-bottom:20px; }
     .back-link:hover { color:var(--text); }
+
+    /* Hint order list */
+    .hint-order-list { display:flex; flex-direction:column; gap:10px; margin:16px 0 24px; }
+    .hint-order-row  { display:flex; align-items:center; gap:14px; background:var(--surface2); border-radius:var(--radius-sm); padding:12px 14px; }
+    .hint-order-num  { width:28px; height:28px; border-radius:50%; background:var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.85rem; flex-shrink:0; }
+    .hint-order-name { font-weight:600; font-size:1rem; }
+
+    /* Vote player grid */
+    .vote-player-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:12px; margin:16px 0; }
+    .vote-player-card {
+      background:var(--surface2); border:2px solid transparent; border-radius:var(--radius);
+      padding:16px 10px; cursor:pointer; text-align:center;
+      display:flex; flex-direction:column; align-items:center; gap:10px;
+      transition:border-color .15s, background .15s;
+      user-select:none;
+    }
+    .vote-player-card:hover { border-color:var(--danger); background:#2d1e22; }
+    .vote-player-card:active { transform:scale(.96); }
+    .vpc-name  { font-size:.85rem; font-weight:600; word-break:break-word; }
+    .vpc-count { font-size:1.6rem; font-weight:900; color:var(--danger); min-height:36px; }
   </style>
 </head>
 <body>
