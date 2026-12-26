@@ -676,7 +676,7 @@ function startRound(cat) {
 
   S.peekIndex=0; S._peekRevealed=false;
   S.hintOrder=shuffle(S.players.map((_,i)=>i));
-  S.hintStep=-1; // -1 = show order screen first
+  S.hintStep=0;
   S.voteTally={}; S.totalVotes=0;
   S.eliminated=null; S.guessOptions=[]; S.guessChosen=null; S.guessResult=null;
   go('peek');
@@ -723,26 +723,8 @@ function rPeek() {
   };
 }
 
-// ── Hint Phase — show order, then step through (no typing) ───────────────────
+// ── Hint Phase — step through players one by one (no typing) ─────────────────
 function rHint() {
-  // Step -1: show full hint order
-  if(S.hintStep===-1){
-    const rows=S.hintOrder.map((pi,i)=>`
-      <div class="hint-order-row">
-        <span class="hint-order-num">${i+1}</span>
-        ${mkAv(pi,40)}
-        <span class="hint-order-name">${esc(S.players[pi].name)}</span>
-      </div>`).join('');
-    set(`<div class="card">
-      <h2>Hint Order</h2>
-      <p class="subtitle">Each player says their hint <strong>out loud</strong> in this order.</p>
-      <div class="hint-order-list">${rows}</div>
-      <button class="btn btn-primary" id="go">Start Hints →</button>
-    </div>`);
-    q('#go').onclick=()=>{ S.hintStep=0; render(); };
-    return;
-  }
-
   // All hints done → go to vote
   if(S.hintStep>=S.hintOrder.length){
     // Reset vote state
@@ -948,7 +930,7 @@ function afterElim() {
 
   // Game continues — reset for new hint round
   S.hintOrder=shuffle(S.players.map((_,i)=>i).filter(i=>S.players[i].alive));
-  S.hintStep=-1;
+  S.hintStep=0;
   S.voteTally={};
   S.players.forEach((_,i)=>{ if(S.players[i].alive) S.voteTally[i]=0; });
   S.totalVotes=0;
@@ -969,13 +951,10 @@ function rGameOver() {
   const rows=sorted.map((p,rank)=>{
     const oi=S.players.indexOf(p);
     const medal=['🏆','🥈','🥉'][rank]||(rank+1+'.');
-    const pill=p.role===CIVILIAN?'civilian':p.role===UNDERCOVER?'undercover':'mrwhite';
-    const pillLabel=p.role===CIVILIAN?'👤 Civilian':p.role===UNDERCOVER?'🕵️ Undercover':'❓ Mr. White';
     return `<div class="score-row">
       <span style="font-size:1.1rem">${medal}</span>
       ${mkAv(oi)}
       <span style="flex:1;font-weight:600">${esc(p.name)}</span>
-      <span class="role-pill ${pill}">${pillLabel}</span>
       <span class="score-num">${p.score}</span>
     </div>`;
   }).join('');
