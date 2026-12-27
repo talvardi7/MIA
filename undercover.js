@@ -488,6 +488,18 @@ function resetState() {
 }
 resetState();
 
+// ── Persistence ──────────────────────────────────────────────────────────────
+const STORAGE_KEY = 'uc_players';
+function savePlayers() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(S.players.map(p=>({name:p.name,score:p.score})))) } catch(e){}
+}
+function loadSavedPlayers() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'); } catch(e){ return null; }
+}
+function clearSavedPlayers() {
+  try { localStorage.removeItem(STORAGE_KEY); } catch(e){}
+}
+
 // ── Helpers ──────────────────────────────────────────────────────────────────
 const app = document.getElementById('app');
 function pick(arr)   { return arr[Math.floor(Math.random()*arr.length)]; }
@@ -519,6 +531,10 @@ function render() {
 
 // ── Welcome ──────────────────────────────────────────────────────────────────
 function rWelcome() {
+  const saved = loadSavedPlayers();
+  const savedBtn = saved && saved.length >= 3
+    ? `<button class="btn btn-success" id="cont">▶ Continue (${saved.map(p=>p.name).join(', ')})</button>`
+    : '';
   set(`
     <div class="logo">
       <div class="logo-icon uc">🕵️</div>
@@ -527,14 +543,19 @@ function rWelcome() {
     </div>
     <div class="card">
       <div class="btn-group">
-        <button class="btn btn-primary" id="play">Play Game</button>
-        <button class="btn btn-ghost"   id="rules">How to Play</button>
+        ${savedBtn}
+        <button class="btn ${savedBtn?'btn-secondary':'btn-primary'}" id="play">New Game</button>
+        <button class="btn btn-ghost" id="rules">How to Play</button>
       </div>
       <div style="text-align:center;margin-top:16px">
         <a href="index.html" class="back-link">← All Games</a>
       </div>
     </div>`);
-  q('#play').onclick  = () => go('setup');
+  if(savedBtn) q('#cont').onclick = () => {
+    S.players = saved.map(p=>({name:p.name,score:p.score||0,alive:true,role:null}));
+    go('category');
+  };
+  q('#play').onclick  = () => { clearSavedPlayers(); go('setup'); };
   q('#rules').onclick = () => go('rules');
 }
 
@@ -639,6 +660,7 @@ function rSetup() {
     const err=validate();
     if(err){ card.querySelector('#err').textContent=err; return; }
     S.players.forEach(p=>{ p.score=0; p.alive=true; });
+    savePlayers();
     go('category');
   }
 
@@ -968,12 +990,12 @@ function rGameOver() {
   </div>`);
 
   q('#again').onclick=()=>{
-    // keep players and cumulative scores
     S.players.forEach(p=>{ p.alive=true; });
     S._winner=null; S._mvp=null;
+    savePlayers();
     go('category');
   };
-  q('#newgame').onclick=()=>{ resetState(); render(); };
+  q('#newgame').onclick=()=>{ clearSavedPlayers(); resetState(); render(); };
 }
 
 // ── Micro-helpers ─────────────────────────────────────────────────────────────
