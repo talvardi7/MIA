@@ -822,11 +822,17 @@ function rEliminate() {
       <span class="vote-count">${S.voteTally[p.i]||0}</span>
     </div>`).join('');
 
+  const roleLabel = ep.role===CIVILIAN ? '👤 Civilian' : ep.role===UNDERCOVER ? '🕵️ Undercover' : '❓ Mr. White';
+  const roleColor = ep.role===CIVILIAN ? 'var(--success)' : 'var(--danger)';
+
   set(`<div class="card">
     <h2>Vote Results</h2>
     <div class="vote-result-list">${rows}</div>
-    <div class="info-box eliminated-info"><strong>${esc(ep.name)}</strong> is eliminated!</div>
-    <button class="btn btn-primary" id="cont">Continue →</button>
+    <div class="info-box eliminated-info">
+      <strong>${esc(ep.name)}</strong> is eliminated —
+      <span style="color:${roleColor};font-weight:700">${roleLabel}</span>
+    </div>
+    <button class="btn btn-primary" id="cont">${isSpecial ? 'Last Chance to Guess →' : 'Continue →'}</button>
   </div>`);
 
   q('#cont').onclick=()=>{
