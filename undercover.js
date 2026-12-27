@@ -454,6 +454,17 @@ const AVATAR_COLORS = [
 ];
 const CIVILIAN='civilian', UNDERCOVER='undercover', MR_WHITE='mrwhite';
 
+const CAT_EMOJIS = {
+  '🍕 Food':          {emojis:['🍕','🍔','🌮','🍜','🍰','🥑','🍩','☕','🍷','🌯'], color:'rgba(255,140,0,.09)'},
+  '🐾 Animals':       {emojis:['🐶','🦁','🦋','🐬','🦅','🐘','🦊','🐧','🐸','🦀'], color:'rgba(76,175,80,.09)'},
+  '🏖️ Places':        {emojis:['🏖️','🌴','🗺️','⛺','🏔️','🌊','🗼','🌃','🌅','🏛️'], color:'rgba(33,150,243,.09)'},
+  '🎸 Objects':       {emojis:['🎸','🎹','📷','⌚','🔑','💡','🎨','📱','🔭','🎻'], color:'rgba(156,39,176,.09)'},
+  '⚽ Sports':        {emojis:['⚽','🏀','🎾','🥊','🎿','🏆','🎯','🏋️','🚴','🥅'], color:'rgba(255,87,34,.09)'},
+  '🎬 Entertainment': {emojis:['🎬','🎭','🎪','🎵','🎮','🎲','🎤','🌟','🎡','🎠'], color:'rgba(233,30,99,.09)'},
+  '🌍 Nature':        {emojis:['🌍','🌋','🌊','❄️','🌿','🌸','⚡','🌈','🍃','🌙'], color:'rgba(0,188,212,.09)'},
+  '💼 Jobs':          {emojis:['💼','🔬','🎓','🔧','👨‍🍳','🚒','⚖️','🎭','🚀','⚕️'], color:'rgba(96,125,139,.09)'},
+};
+
 // ── State ────────────────────────────────────────────────────────────────────
 let S = {};
 function resetState() {
@@ -484,6 +495,8 @@ function resetState() {
     // scoring
     _winner: null,
     _mvp: null,
+    _bonusGuess: false,
+    _bonusGuesserIdx: null,
   };
 }
 resetState();
@@ -512,9 +525,33 @@ function mkAv(i,sz=36) {
   return `<div style="width:${sz}px;height:${sz}px;background:${ac(i)};color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:${sz<=32?.78:.85}rem;flex-shrink:0">${esc(ini(S.players[i].name))}</div>`;
 }
 
+// ── Animated background ──────────────────────────────────────────────────────
+function renderBg() {
+  const info = CAT_EMOJIS[S.category] || {emojis:['⭐'], color:'rgba(108,99,255,.08)'};
+  const bgDiv = document.createElement('div');
+  bgDiv.className = 'game-bg';
+  bgDiv.style.background = `radial-gradient(ellipse at 50% 70%, ${info.color} 0%, transparent 65%)`;
+  for (let i = 0; i < 15; i++) {
+    const span = document.createElement('span');
+    span.className = 'float-emoji';
+    span.textContent = info.emojis[i % info.emojis.length];
+    span.style.left = `${5 + Math.random() * 90}%`;
+    span.style.fontSize = `${1.0 + Math.random() * 1.4}rem`;
+    span.style.animationDuration = `${5 + Math.random() * 7}s`;
+    span.style.animationDelay = `${-Math.random() * 10}s`;
+    bgDiv.appendChild(span);
+  }
+  app.appendChild(bgDiv);
+  const catLab = document.createElement('div');
+  catLab.className = 'cat-label-top';
+  catLab.textContent = S.category;
+  app.appendChild(catLab);
+}
+
 // ── Render ───────────────────────────────────────────────────────────────────
 function render() {
   app.innerHTML = '';
+  if (S.category) renderBg();
   ({
     welcome:    rWelcome,
     rules:      rRules,
@@ -571,7 +608,7 @@ function rRules() {
       <li><span class="rule-num">4</span>Players take turns giving a <strong>hint out loud</strong> — one word related to their secret word.</li>
       <li><span class="rule-num">5</span>Everyone <strong>votes to eliminate</strong> the most suspicious player.</li>
       <li><span class="rule-num">6</span>Eliminated Undercover/Mr. White players get one last chance to <strong>guess the civilian word</strong> from 4 options.</li>
-      <li><span class="rule-num">7</span>🏆 Scoring: Civilians win (+2 each). Undercover wins (+3 each). Mr. White guesses correctly (+4).</li>
+      <li><span class="rule-num">7</span>🏆 Scoring: Undercover not found <strong>+5</strong> (+ bonus guess for +2 more = 7 max!). Civilians win <strong>+2 each</strong>. Mr. White guesses correctly <strong>+4</strong>.</li>
     </ul>
     <button class="btn btn-primary" id="back">Got It!</button>
   </div>`);
@@ -736,7 +773,12 @@ function rPeek() {
   </div>`);
   q('#gi').onclick=()=>{
     S._peekRevealed=false; S.peekIndex++;
-    if(S.peekIndex>=total) go('hint'); else render();
+    if(S.peekIndex>=total){
+      S.voteTally={};
+      S.players.forEach((_,i)=>{ if(S.players[i].alive) S.voteTally[i]=0; });
+      S.totalVotes=0;
+      go('vote');
+    } else render();
   };
 }
 
@@ -780,17 +822,25 @@ function rVote() {
   const remaining=numVoters-cast;
   const done=remaining===0;
 
-  const cards=alive.map(p=>`
-    <div class="vote-player-card" id="vpc-${p.i}" data-idx="${p.i}" ${done?'style="cursor:default"':''}>
+  const cards=alive.map(p=>{
+    const speakPos = S.hintOrder.indexOf(p.i) + 1;
+    return `<div class="vote-player-card" id="vpc-${p.i}" data-idx="${p.i}" ${done?'style="cursor:default"':''}>
+      <div class="speak-order-badge">${speakPos}</div>
       ${mkAv(p.i,48)}
       <div class="vpc-name">${esc(p.name)}</div>
       <div class="vpc-count" id="vc-${p.i}">${S.voteTally[p.i]||0}</div>
-    </div>`).join('');
+    </div>`;
+  }).join('');
+
+  const subtitle = done
+    ? 'All votes cast! Tap "Confirm" to reveal who\'s out.'
+    : cast === 0
+      ? 'Speak hints in numbered order, then tap to vote.'
+      : `<strong>${remaining}</strong> vote${remaining!==1?'s':''} remaining — tap a player.`;
 
   set(`<div class="card">
     <h2>Vote to Eliminate</h2>
-    <p class="subtitle">${done?'All votes cast! Tap "Confirm" to reveal who\'s out.':
-      `<strong>${remaining}</strong> vote${remaining!==1?'s':''} remaining — tap a player to vote them out.`}</p>
+    <p class="subtitle">${subtitle}</p>
     <div class="vote-player-grid">${cards}</div>
     ${done
       ? `<button class="btn btn-danger" id="confirm" style="margin-top:16px">Reveal Who's Eliminated →</button>`
@@ -870,7 +920,9 @@ function rGuess() {
     const pool=WORD_BANK[S.category].map(p=>p[0]).filter(w=>w!==correct);
     S.guessOptions=shuffle([correct,...shuffle(pool).slice(0,3)]);
   }
-  const ei=S.eliminated, ep=S.players[ei];
+  const isBonusGuess=S._bonusGuess;
+  const guesserIdx=isBonusGuess?S._bonusGuesserIdx:S.eliminated;
+  const ep=S.players[guesserIdx];
   const done=S.guessChosen!==null;
 
   const opts=S.guessOptions.map((w,i)=>{
@@ -882,15 +934,20 @@ function rGuess() {
     return `<button class="guess-option ${cls}" data-idx="${i}" ${done?'disabled':''}>${esc(w)}</button>`;
   }).join('');
 
+  const badge=isBonusGuess?'🎁 Bonus Round':'Last Chance';
+  const prompt=isBonusGuess
+    ?'What was the Civilians\' word? Guess correctly for +2 bonus!'
+    :'What do you think the Civilians\' word was?';
+
   set(`<div class="card">
-    <div class="round-badge">Last Chance</div>
+    <div class="round-badge">${badge}</div>
     <div class="hint-player-name">${esc(ep.name)}</div>
-    <p class="hint-prompt">What do you think the Civilians' word was?</p>
+    <p class="hint-prompt">${prompt}</p>
     <div class="guess-grid">${opts}</div>
     ${done?`
       <div class="info-box ${S.guessResult==='correct'?'info-success':'info-danger'}" style="margin-top:16px">
         ${S.guessResult==='correct'
-          ?`✅ Correct! The word was <strong>${esc(S.civilianWord)}</strong>!`
+          ?`✅ Correct! +2 bonus points!`
           :`❌ Wrong! The word was <strong>${esc(S.civilianWord)}</strong>.`}
       </div>
       <button class="btn btn-primary" id="ag" style="margin-top:12px">Continue</button>`:''}
@@ -905,7 +962,7 @@ function rGuess() {
       };
     });
   } else {
-    q('#ag').onclick=afterElim;
+    q('#ag').onclick=isBonusGuess?afterBonusGuess:afterElim;
   }
 }
 
@@ -914,11 +971,11 @@ function afterElim() {
   const ei=S.eliminated, ep=S.players[ei];
   ep.alive=false;
 
-  // Mr. White wins by guessing correctly
+  // Mr. White wins by guessing correctly when eliminated
   if(ep.role===MR_WHITE&&S.guessResult==='correct'){ ep.score+=4; endGame('mrwhite',ep); return; }
 
-  // Undercover gets small bonus for guessing correctly
-  if(ep.role===UNDERCOVER&&S.guessResult==='correct') ep.score+=1;
+  // Undercover gets +2 bonus for guessing correctly when eliminated
+  if(ep.role===UNDERCOVER&&S.guessResult==='correct') ep.score+=2;
 
   const civAlive=aliveOf(CIVILIAN), badAlive=aliveOf(UNDERCOVER)+aliveOf(MR_WHITE);
 
@@ -928,19 +985,30 @@ function afterElim() {
     endGame('civilians',null); return;
   }
   if(badAlive>=civAlive){
-    // Undercover wins: +3 each surviving
-    S.players.filter(p=>p.alive&&(p.role===UNDERCOVER||p.role===MR_WHITE)).forEach(p=>{ p.score+=3; });
-    endGame('undercover',null); return;
+    // Undercover wins: +5 each surviving, then bonus guess for +2 more
+    S.players.filter(p=>p.alive&&(p.role===UNDERCOVER||p.role===MR_WHITE)).forEach(p=>{ p.score+=5; });
+    const bonusGuesser=S.players.findIndex(p=>p.alive&&(p.role===UNDERCOVER||p.role===MR_WHITE));
+    S._bonusGuess=true; S._bonusGuesserIdx=bonusGuesser;
+    S.guessOptions=[]; S.guessChosen=null; S.guessResult=null;
+    go('guess'); return;
   }
 
-  // Game continues — reset for new hint round
+  // Game continues
   S.hintOrder=shuffle(S.players.map((_,i)=>i).filter(i=>S.players[i].alive));
   S.hintStep=0;
   S.voteTally={};
   S.players.forEach((_,i)=>{ if(S.players[i].alive) S.voteTally[i]=0; });
   S.totalVotes=0;
   S.eliminated=null; S.guessOptions=[]; S.guessChosen=null; S.guessResult=null;
-  go('hint');
+  go('vote');
+}
+
+function afterBonusGuess() {
+  if(S.guessResult==='correct'){
+    S.players.filter(p=>p.alive&&(p.role===UNDERCOVER||p.role===MR_WHITE)).forEach(p=>{ p.score+=2; });
+  }
+  S._bonusGuess=false; S._bonusGuesserIdx=null;
+  endGame('undercover',null);
 }
 
 function endGame(winner,mvp){ S._winner=winner; S._mvp=mvp; go('gameover'); }
@@ -1001,6 +1069,7 @@ function rGameOver() {
 // ── Micro-helpers ─────────────────────────────────────────────────────────────
 function set(html) {
   const s=document.createElement('div'); s.className='screen';
+  if(S.category) s.style.paddingTop='54px';
   s.innerHTML=html; app.appendChild(s);
 }
 function q(sel){ return app.querySelector(sel); }
